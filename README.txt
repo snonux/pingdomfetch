@@ -1,3 +1,7 @@
+DEPRECATED
+    This project is no longer maintained. No further updates, bug fixes, or
+    feature additions will be made. Use at your own risk.
+
 NAME
     pingdomfetch - A small and humble tool to fetch availability stats from
     Pingdom and notify via E-Mail
@@ -202,5 +206,5 @@ PINGDOMFETCH OPTIONS
         Prints out the current version of pingdomfetch.
 
 AUTHOR
-    Paul Buetow - <http://pingdomfetch.buetow.org>
+    Paul Buetow
 
