@@ -4,6 +4,7 @@ use strict;
 use warnings;
 
 use Date::Format;
+use Time::Local qw(timelocal_nocheck);
 use Time::ParseDate;
 
 use PINGDOMFETCH::Config;
@@ -86,22 +87,29 @@ sub next_day {
     return $self->time( $self->time($time) + 86400 );
 }
 
+# Convert the calendar date back to an epoch rather than subtracting the wall
+# clock time, which is not the elapsed time once the clocks have changed on that
+# day. If the change skips midnight then this is the first second after it, and
+# if the change repeats midnight then it is the earlier one.
 sub begin_of_day {
     my ( $self, $time ) = @_;
 
-    my @localtime = $self->localtime($time);
-    my ( $sec, $min, $hour, @rest ) = @localtime;
+    my ( $mday, $mon, $year ) = ( $self->localtime($time) )[ 3 .. 5 ];
 
-    return $self->time( $self->time() - $sec - 60 * ( $min + 60 * $hour ) );
+    return $self->time(
+        timelocal_nocheck( 0, 0, 0, $mday, $mon, $year + 1900 ) );
 }
 
+# The last second before the next day begins, because a day has 23 or 25 hours
+# when the clocks change. The nocheck variant is required for the last day of a
+# month, where $mday + 1 has to carry over into the next month.
 sub end_of_day {
     my ( $self, $time ) = @_;
 
-    my @localtime = $self->localtime($time);
-    my ( $sec, $min, $hour, @rest ) = @localtime;
+    my ( $mday, $mon, $year ) = ( $self->localtime($time) )[ 3 .. 5 ];
 
-    return $self->time( $self->begin_of_day() + 86399 );
+    return $self->time(
+        timelocal_nocheck( 0, 0, 0, $mday + 1, $mon, $year + 1900 ) - 1 );
 }
 
 sub begin_of_hour {
