@@ -1,3 +1,10 @@
+pingdomfetch (1.0.3) stable; urgency=low
+
+  * Reporting windows follow daylight saving changes. Notification subjects
+    show the actual time range for reports that span two dates.
+
+ -- Paul Buetow <paul@buetow.org>  Thu, 24 Dec 2026 19:54:01 +0200
+
 pingdomfetch (1.0.2) stable; urgency=low
 
   * Remove dput make target
