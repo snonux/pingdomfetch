@@ -60,4 +60,15 @@ for (@days) {
     }
 }
 
+$ENV{TZ} = 'UTC';
+tzset();
+
+# Only 00:00:00 is the begin of a day. The offsets are seconds after midnight of
+# 30.03.2026: each part of the time on its own, 12:30:00 and the last second.
+for my $offset ( 0, 1, 60, 3600, 45000, 86399 ) {
+    my $dh = PINGDOMFETCH::DateHelper->new( undef, 1774828800 + $offset );
+
+    is( !!$dh->is_begin_of_a_day(), $offset == 0, "is begin of a day, $dh" );
+}
+
 done_testing();

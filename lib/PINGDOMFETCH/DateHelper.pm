@@ -133,13 +133,15 @@ sub is_a_day {
     return $self->time() == 86400;
 }
 
+# True only at 00:00:00. This needs && because return binds tighter than the low
+# precedence 'and', which would return the comparison of the seconds alone.
 sub is_begin_of_a_day {
     my ($self) = @_;
 
     my @localtime = $self->localtime( $self->time() );
     my ( $sec, $min, $hour, @rest ) = @localtime;
 
-    return $sec == 0 and $min == 0 and $hour == 0;
+    return $sec == 0 && $min == 0 && $hour == 0;
 }
 
 sub is_in_future {
